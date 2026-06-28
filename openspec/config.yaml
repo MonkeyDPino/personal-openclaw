@@ -1,0 +1,76 @@
+schema: spec-driven
+
+project: openclaw
+artifact_store:
+  mode: openspec
+  path: openspec/
+
+context: |
+  Tech stack: Markdown documentation and OpenCode project skills; no parent application runtime detected.
+  Architecture: Personal OpenClaw control/config/docs repo; Railway deployment template is a Git submodule at openclaw-template/.
+  Testing: No parent test runner, coverage, linter, type checker, or formatter detected.
+  Style: Operational docs and skill contracts are the source of truth; runtime secrets and state stay out of git.
+
+strict_tdd: false
+
+testing:
+  detected_at: 2026-06-27
+  strict_tdd: false
+  reason: No parent-repo test runner was detected; openclaw-template/ is a submodule and excluded from parent capability detection.
+  runner:
+    available: false
+    framework: null
+    command: null
+  layers:
+    unit:
+      available: false
+      tool: null
+    integration:
+      available: false
+      tool: null
+    e2e:
+      available: false
+      tool: null
+  coverage:
+    available: false
+    command: null
+  quality:
+    linter:
+      available: false
+      command: null
+    type_checker:
+      available: false
+      command: null
+    formatter:
+      available: false
+      command: null
+
+rules:
+  proposal:
+    - Keep scope focused on the parent OpenClaw control/config/docs repository unless a change explicitly targets the submodule pointer.
+    - Include rollback notes for changes that affect Railway operations, cron jobs, credentials handling, or deployment references.
+  specs:
+    - Use RFC 2119 keywords for requirements.
+    - Use Given/When/Then scenarios for behavior and operational workflows.
+    - Treat openclaw-template/ as an external submodule reference, not parent-owned source code.
+  design:
+    - Document operational safety, persistence, and secret-handling implications for config or deployment changes.
+    - Include affected docs, skills, Railway resources, and runtime paths when relevant.
+  tasks:
+    - Group work into reviewable units that fit within the configured 800-line review budget.
+    - Keep documentation, skill updates, and verification evidence with the same work unit when they describe the same change.
+  apply:
+    tdd: false
+    test_command: ""
+    constraints:
+      - Preserve runtime state, local credentials, databases, logs, and environment files outside git.
+      - Do not edit files inside openclaw-template/ unless the active change explicitly targets the submodule checkout.
+  verify:
+    test_command: ""
+    build_command: ""
+    coverage_threshold: 0
+    constraints:
+      - Verify parent-repo changes through file review, OpenSpec consistency, registry freshness, and relevant operational command evidence when available.
+  archive:
+    - Preserve archived changes as an audit trail.
+    - Warn before merging destructive or operationally risky deltas.

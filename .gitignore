@@ -1,0 +1,39 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Runtime state and credentials
+data/
+.openclaw/
+credentials/
+logs/
+media/
+browser/
+memory/
+cron/runs/
+agents/**/sessions/
+telegram/update-offset-*.json
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.jsonl
+
+# OpenClaw local tooling artifacts
+.opencode/node_modules/
+.opencode/package*.json
+.opencode/bun.lock
+.opencode/*.log
+
+# Generated registry cache
+.atl/*
+!.atl/
+!.atl/skill-registry.md
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.cache/
+.DS_Store
