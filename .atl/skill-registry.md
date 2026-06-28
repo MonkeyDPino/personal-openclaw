@@ -7,14 +7,8 @@ Last updated: 2026-06-27
 ## Sources scanned
 
 - .opencode/skills
-- /home/juan/.agents/skills
-- /home/juan/.config/opencode/skills
-- /home/juan/.claude/skills
-- /home/juan/.gemini/antigravity/skills
-- /home/juan/.cursor/skills
-- /home/juan/.copilot/skills
-- /home/juan/.codeium/windsurf/skills
-- /home/juan/.openclaw/skills
+
+This public registry intentionally lists only project-owned skills. User-global skill inventories and local absolute paths are environment-specific and must not be committed here.
 
 ## Contract
 
@@ -26,26 +20,13 @@ Last updated: 2026-06-27
 
 | Skill | Trigger / description | Scope | Path |
 | --- | --- | --- | --- |
-| `agentemotor-skill-core` | Core skill for working on Agentemotor, a SaaS platform that automates vehicle insurance quotations for brokers in Colombia. Use for quotation debugging, activity documentation, planning features, or Agentemotor architecture/infrastructure work. | user | `/home/juan/.agents/skills/agentemotor-skill-core/SKILL.md` |
-| `branch-pr` | Create Gentle AI pull requests with issue-first checks. Trigger: creating, opening, or preparing PRs for review. | user | `/home/juan/.config/opencode/skills/branch-pr/SKILL.md` |
-| `chained-pr` | Trigger: PRs over 400 lines, stacked PRs, review slices. Split oversized changes into chained PRs that protect review focus. | user | `/home/juan/.config/opencode/skills/chained-pr/SKILL.md` |
-| `cognitive-doc-design` | Design docs that reduce cognitive load. Trigger: writing guides, READMEs, RFCs, onboarding, architecture, or review-facing docs. | user | `/home/juan/.config/opencode/skills/cognitive-doc-design/SKILL.md` |
-| `comment-writer` | Write warm, direct collaboration comments. Trigger: PR feedback, issue replies, reviews, Slack messages, or GitHub comments. | user | `/home/juan/.config/opencode/skills/comment-writer/SKILL.md` |
-| `documentation-writer` | Diátaxis Documentation Expert. An expert technical writer specializing in creating high-quality software documentation, guided by the principles and structure of the Diátaxis technical documentation authoring framework. | user | `/home/juan/.agents/skills/documentation-writer/SKILL.md` |
-| `find-skills` | Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill. | user | `/home/juan/.agents/skills/find-skills/SKILL.md` |
-| `issue-creation` | Create Gentle AI issues with issue-first checks. Trigger: creating GitHub issues, bug reports, or feature requests. | user | `/home/juan/.config/opencode/skills/issue-creation/SKILL.md` |
-| `judgment-day` | Trigger: judgment day, dual review, adversarial review, juzgar. Run blind dual review, fix confirmed issues, then re-judge. | user | `/home/juan/.config/opencode/skills/judgment-day/SKILL.md` |
-| `openclaw-config` | Manage OpenClaw bot configuration - channels, agents, security, and autopilot settings | project | `/home/juan/personal/openclaw/.opencode/skills/openclaw-config/SKILL.md` |
-| `openclaw-secure-linux-cloud` | Use when self-hosting OpenClaw on a cloud server, hardening a remote OpenClaw gateway, choosing between SSH tunneling, Tailscale, or reverse-proxy exposure, or reviewing Podman, pairing, sandboxing, token auth, and tool-permission defaults for a secure personal deployment. | project | `/home/juan/personal/openclaw/.opencode/skills/openclaw-secure-linux-cloud/SKILL.md` |
-| `skill-creator` | Trigger: new skills, agent instructions, documenting AI usage patterns. Create LLM-first skills with valid frontmatter. | user | `/home/juan/.config/opencode/skills/skill-creator/SKILL.md` |
-| `skill-improver` | Trigger: improve skills, audit skills, refactor skills, skill quality. Audit and upgrade existing LLM-first skills. | user | `/home/juan/.config/opencode/skills/skill-improver/SKILL.md` |
-| `spec-kit-skill` | GitHub Spec-Kit integration for constitution-based spec-driven development. 7-phase workflow. Triggers: "spec-kit", "speckit", "constitution", "specify", ".specify/", "规格驱动开发", "需求规格". | user | `/home/juan/.agents/skills/spec-kit-skill/SKILL.md` |
-| `use-railway` | Operate Railway infrastructure: create projects, provision services and databases, manage object storage buckets, deploy code, configure environments and variables, manage domains, troubleshoot failures, check status and metrics, and query Railway docs. Use this skill whenever the user mentions Railway, deployments, services, environments, buckets, object storage, build failures, or infrastructure operations, even if they don't say "Railway" explicitly. | project | `/home/juan/personal/openclaw/.opencode/skills/use-railway/SKILL.md` |
-| `work-unit-commits` | Plan commits as reviewable work units. Trigger: implementation, commit splitting, chained PRs, or keeping tests and docs with code. | user | `/home/juan/.config/opencode/skills/work-unit-commits/SKILL.md` |
+| `openclaw-config` | Manage OpenClaw bot configuration: channels, agents, security, and autopilot settings. | project | `.opencode/skills/openclaw-config/SKILL.md` |
+| `openclaw-secure-linux-cloud` | Use when self-hosting OpenClaw on a cloud server, hardening a remote OpenClaw gateway, choosing between SSH tunneling, Tailscale, or reverse-proxy exposure, or reviewing Podman, pairing, sandboxing, token auth, and tool-permission defaults for a secure personal deployment. | project | `.opencode/skills/openclaw-secure-linux-cloud/SKILL.md` |
+| `use-railway` | Operate Railway infrastructure: create projects, provision services and databases, manage object storage buckets, deploy code, configure environments and variables, manage domains, troubleshoot failures, check status and metrics, and query Railway docs. Use when the task involves Railway, deployments, services, environments, buckets, object storage, build failures, or infrastructure operations. | project | `.opencode/skills/use-railway/SKILL.md` |
 
 ## Loading protocol
 
 1. Match task context and target files against the `Trigger / description` column.
-2. Pass only the matching `Path` values to the subagent under `## Skills to load before work`.
+2. Pass only the matching project-relative `Path` values to the subagent under `## Skills to load before work`.
 3. Instruct the subagent to read those exact `SKILL.md` files before reading, writing, reviewing, testing, or creating artifacts.
 4. If no matching skill exists, proceed without project skill injection and report `skill_resolution: none`.

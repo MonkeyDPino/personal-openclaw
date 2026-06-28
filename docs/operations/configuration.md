@@ -25,7 +25,7 @@ This runbook covers the runtime file layout and safe editing patterns for OpenCl
 {
   "channels": {
     "telegram": {
-      "token": "<BOT_TOKEN>"
+      "botToken": "<BOT_TOKEN>"
     }
   }
 }
